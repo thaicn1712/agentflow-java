@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.thaicn1712</groupId>
+  <artifactId>agentflow-java</artifactId>
+  <version>0.1.0</version>
+  <packaging>jar</packaging>
+
+  <name>agentflow-java</name>
+  <description>AgentOps for Java: guard-then-evaluate task wrapper, built on guardflow-java + evalflow-java.</description>
+  <url>https://github.com/thaicn1712/agentflow-java</url>
+
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://github.com/thaicn1712/agentflow-java/blob/main/LICENSE</url>
+    </license>
+  </licenses>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <junit.version>5.10.2</junit.version>
+  </properties>
+
+  <dependencies>
+    <!-- Neither sibling is published to Maven Central (or JitPack-friendly
+         for a multi-module chain like this one): build and `mvn install`
+         github.com/thaicn1712/guardflow-java and .../evalflow-java locally
+         first (see CONTRIBUTING.md / CI workflow) so these resolve from
+         your local repo under their own real coordinates. -->
+    <dependency>
+      <groupId>io.github.thaicn1712</groupId>
+      <artifactId>guardflow-java</artifactId>
+      <version>0.1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>io.github.thaicn1712</groupId>
+      <artifactId>evalflow-java</artifactId>
+      <version>0.1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.2.0</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>
